@@ -2,6 +2,9 @@ import React, { useState } from "react";
 
 const API_URL = "http://localhost:5000";
 
+// Simple email format validation
+const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
 function App() {
   const [page, setPage] = useState("login"); // "login" or "signup"
   const [email, setEmail] = useState("");
@@ -18,6 +21,11 @@ function App() {
     e.preventDefault();
     setMessage("");
 
+    if (!isValidEmail(email)) {
+      setMessage("Invalid email format");
+      return;
+    }
+
     const res = await fetch(`${API_URL}/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -31,6 +39,11 @@ function App() {
   const handleSignup = async (e) => {
     e.preventDefault();
     setMessage("");
+
+    if (!isValidEmail(email)) {
+      setMessage("Invalid email format");
+      return;
+    }
 
     const res = await fetch(`${API_URL}/signup`, {
       method: "POST",

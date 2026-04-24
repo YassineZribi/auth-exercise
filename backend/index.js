@@ -5,6 +5,9 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+// Simple email format validation
+const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
 // In-memory user storage (a simple array)
 const users = [];
 
@@ -14,6 +17,10 @@ app.post("/signup", (req, res) => {
 
   if (!email || !password) {
     return res.status(400).json({ message: "Email and password are required" });
+  }
+
+  if (!isValidEmail(email)) {
+    return res.status(400).json({ message: "Invalid email format" });
   }
 
   const existingUser = users.find((u) => u.email === email);
@@ -31,6 +38,10 @@ app.post("/login", (req, res) => {
 
   if (!email || !password) {
     return res.status(400).json({ message: "Email and password are required" });
+  }
+
+  if (!isValidEmail(email)) {
+    return res.status(400).json({ message: "Invalid email format" });
   }
 
   const user = users.find((u) => u.email === email && u.password === password);
